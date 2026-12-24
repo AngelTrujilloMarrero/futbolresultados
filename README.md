@@ -156,6 +156,17 @@ npm run preview
 npm run lint     # oxlint
 ```
 
+## CI y Dependabot
+
+`.github/workflows/ci.yml` ejecuta `npm run lint` y `npm run build` en cada push y
+pull request dirigido a `main`.
+
+`.github/workflows/auto-merge.yml` fusiona automáticamente los PR de Dependabot
+cuando termina correctamente CI (`workflow_run`). Comprueba el autor, la rama y el
+SHA del PR antes de activar el auto-merge o fusionarlo, sin usar
+`pull_request_target` (bloqueado por la política por defecto de GitHub en
+repositorios públicos).
+
 ## Despliegue y limitaciones conocidas
 
 - **FotMob en producción**: fetch directo sujeto a CORS; funciona en `npm run dev` por el proxy. Por eso el seguimiento prefiere el duplicado ESPN (su ID permite XI en prod).
